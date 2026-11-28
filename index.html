@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXUS</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; connect-src https://api.counterapi.dev; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://cdn.prod.website-files.com; style-src 'nonce-P5I6jMsijd2FqGUUUvDOHLnBjZoOC9Eo'; script-src 'nonce-P5I6jMsijd2FqGUUUvDOHLnBjZoOC9Eo'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; connect-src https://api.counterapi.dev; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://cdn.prod.website-files.com; style-src 'sha256-XNflGKk9iJ3ZGJUhIk7N6AKaXkCjl89zGBCor5NHtNM='; script-src 'sha256-Zp1eValOlj1BcSRe/du15vsOHf8OPlbCcOUEYJV92D8=' 'sha256-o5d/w5YNunHY57VTcpwQ3P4+aqhvloYrTlqH8pfMZTk='; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="visits-ns" content="nexus-gaming-x7k2m9qa">
 <meta name="visits-name" content="visits">
 <meta name="description" content="NEXUS: mini games and quick tools that run in your browser.">
-<script nonce="P5I6jMsijd2FqGUUUvDOHLnBjZoOC9Eo">addEventListener("error",function(e){var n=document.getElementById("nojs");if(n)n.textContent="JS error: "+e.message});try{var s=localStorage.getItem('nx-theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
-<style nonce="P5I6jMsijd2FqGUUUvDOHLnBjZoOC9Eo">
+<script>addEventListener("error",function(e){var n=document.getElementById("nojs");if(n)n.textContent="JS error: "+e.message});try{var s=localStorage.getItem('nx-theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
 :root{--bg:#0c0716;--card:#150d26;--ink:#f3edff;--mute:#a996cf;--a:#e879f9;--b:#7c3aed;--c:#c4b5fd;--g:#34d399;--sh:#a855f7;--line:rgba(196,181,253,.16);--dot:rgba(196,181,253,.08);color-scheme:dark}
 :root[data-theme=light]{--bg:#fbf8ff;--card:#fff;--ink:#1d1236;--mute:#64518f;--a:#c026d3;--b:#7c3aed;--c:#ebe0ff;--g:#10b981;--sh:#7c3aed;--line:rgba(76,29,149,.14);--dot:rgba(76,29,149,.08);color-scheme:light}
 :root[data-theme=milk]{--bg:#fbf6ee;--card:#fffdf8;--ink:#4a3322;--mute:#8a6a4f;--a:#a0724a;--b:#6f4e37;--c:#ecdcc6;--g:#3f8f5a;--sh:#8b5e3c;--line:rgba(111,78,55,.18);--dot:rgba(111,78,55,.08);color-scheme:light}
@@ -227,10 +227,10 @@ main>section.on h2::after{content:"";display:block;height:5px;border-radius:4px;
   <div class="grid">
     <div class="card"><h3 data-i18n="rt"></h3><p data-i18n="rtD"></p><button data-a="rtStart" data-i18n="start" type="button"></button><button class="pad" id="rtPad" data-a="rtClick" type="button" data-i18n="pressStart"></button><div class="out" id="rtO" data-k="ready"></div><div class="best" id="bR" data-k="bestNone"></div></div>
     <div class="card"><h3 data-i18n="tg"></h3><p data-i18n="tgD"></p><div class="row"><input id="tgT" type="number" min="1" value="10" aria-label="Duration" data-ph="dur"><select id="tgU" aria-label="Unit"><option value="1" data-i18n="uS"></option><option value="60" data-i18n="uM"></option></select></div><button data-a="tgStart" data-i18n="start" type="button"></button><div class="field" id="tgF"><button id="tg" data-a="tgHit" type="button" aria-label="Target"></button></div><div class="out" id="tgO" data-k="hits" data-a2="[0]"></div><div class="best" id="bT" data-k="bestNone"></div></div>
-    <div class="card"><h3 data-i18n="gs"></h3><p data-i18n="gsD"></p><input id="gsI" type="number" min="1" max="20" data-ph="num1"><div class="row"><button data-a="gsTry" data-i18n="guess" type="button"></button><button class="ghost" data-a="gsNew" data-i18n="again" type="button"></button></div><div class="out" id="gsO"></div></div>
-    <div class="card"><h3 data-i18n="mm"></h3><p data-i18n="mmD"></p><button data-a="mmStart" data-i18n="start" type="button"></button><div class="out"><span class="big" id="mmD2">?</span></div><input id="mmI" inputmode="numeric" data-ph="seq"><button data-a="mmCheck" data-i18n="check" type="button"></button><div class="out" id="mmO" data-k="ready"></div></div>
+    <div class="card"><h3 data-i18n="gs"></h3><p data-i18n="gsD"></p><input id="gsI" type="number" min="1" max="20" data-ph="num1" aria-label="Your guess"><div class="row"><button data-a="gsTry" data-i18n="guess" type="button"></button><button class="ghost" data-a="gsNew" data-i18n="again" type="button"></button></div><div class="out" id="gsO"></div></div>
+    <div class="card"><h3 data-i18n="mm"></h3><p data-i18n="mmD"></p><button data-a="mmStart" data-i18n="start" type="button"></button><div class="out"><span class="big" id="mmD2">?</span></div><input id="mmI" inputmode="numeric" data-ph="seq" aria-label="Digits you remember"><button data-a="mmCheck" data-i18n="check" type="button"></button><div class="out" id="mmO" data-k="ready"></div></div>
     <div class="card"><h3 data-i18n="ck"></h3><p data-i18n="ckD"></p><button data-a="ckStart" data-i18n="start" type="button"></button><button class="pad go" id="ckB" data-a="ckHit" type="button" disabled>0</button><div class="out" id="ckO" data-k="ready"></div><div class="best" id="bC" data-k="bestNone"></div></div>
-    <div class="card"><h3 data-i18n="sp"></h3><p data-i18n="spD"></p><button data-a="spStart" data-i18n="start" type="button"></button><div class="out"><span class="big" id="spN">?</span></div><input id="spI" type="number" data-ph="num2"><button data-a="spCheck" data-i18n="check" type="button"></button><div class="out" id="spO" data-k="ready"></div><div class="best" id="bS" data-k="bestNone"></div></div>
+    <div class="card"><h3 data-i18n="sp"></h3><p data-i18n="spD"></p><button data-a="spStart" data-i18n="start" type="button"></button><div class="out"><span class="big" id="spN">?</span></div><input id="spI" type="number" data-ph="num2" aria-label="Number you type"><button data-a="spCheck" data-i18n="check" type="button"></button><div class="out" id="spO" data-k="ready"></div><div class="best" id="bS" data-k="bestNone"></div></div>
   </div>
 </section>
 
@@ -255,7 +255,7 @@ main>section.on h2::after{content:"";display:block;height:5px;border-radius:4px;
 </main>
 <footer>© 2026 NEXUS (v6) — <span data-i18n="foot"></span></footer>
 
-<script nonce="P5I6jMsijd2FqGUUUvDOHLnBjZoOC9Eo">
+<script>
 const $=id=>document.getElementById(id);
 const T={
 home:["Home","الرئيسية"],tools:["Tools","الأدوات"],games:["Games","الألعاب"],discord:["Discord","ديسكورد"],
@@ -346,8 +346,8 @@ function route(p){if(!pages.includes(p))p="home";pages.forEach(x=>$(x).classList
 document.addEventListener("click",e=>{
   const l=e.target.closest('a[href^="#"]');
   if(l){e.preventDefault();if($("sp").classList.contains("open"))A.gear();const p=l.getAttribute("href").slice(1);route(p);try{history.pushState(null,"","#"+p)}catch(_){}return}
-  const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a]){A[b.dataset.a](b);return}
-  if($("sp").classList.contains("open")&&!e.target.closest("#sp,#gearBtn"))A.gear()});
+  if($("sp").classList.contains("open")&&!e.target.closest("#sp,#gearBtn"))A.gear();
+  const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a]){A[b.dataset.a](b);return}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sp").classList.contains("open"))A.gear()});
 if(matchMedia("(hover:hover)").matches){const ac=document.querySelector("header .acts");let cT;ac.addEventListener("pointerenter",()=>clearTimeout(cT));ac.addEventListener("pointerleave",()=>{clearTimeout(cT);cT=setTimeout(()=>{if($("sp").classList.contains("open"))A.gear()},400)})}
 document.addEventListener("input",e=>{if(e.target.type==="color")setC($("cBg").value,$("cInk").value,$("cAcc").value)});

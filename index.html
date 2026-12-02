@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXUS</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; connect-src https://api.counterapi.dev; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://cdn.prod.website-files.com; style-src 'sha256-RUrhimqIuqOcese9R8YQmPdaEubqi2znBcZP01/PI+4='; script-src 'sha256-Zp1eValOlj1BcSRe/du15vsOHf8OPlbCcOUEYJV92D8=' 'sha256-o5d/w5YNunHY57VTcpwQ3P4+aqhvloYrTlqH8pfMZTk='; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; connect-src https://api.counterapi.dev; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://cdn.prod.website-files.com; style-src 'sha256-+FMR8o07jgppniBIAwouVKK9asqe2NTK6lNfPq0q2ig='; script-src 'sha256-Zp1eValOlj1BcSRe/du15vsOHf8OPlbCcOUEYJV92D8=' 'sha256-o5d/w5YNunHY57VTcpwQ3P4+aqhvloYrTlqH8pfMZTk='; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="visits-ns" content="nexus-gaming-x7k2m9qa">
 <meta name="visits-name" content="visits">
@@ -21,10 +21,20 @@ body{font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--b
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 4%;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .brand{font-weight:900;font-size:26px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;cursor:default}
 .brand:hover{animation:wig .5s}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav a{color:var(--mute);text-decoration:none;padding:7px 16px;border-radius:99px;font-weight:700;transition:color .2s,background-color .2s}
-nav a:hover{color:var(--ink);background:var(--line)}
-nav a[aria-current=page]{background:linear-gradient(135deg,var(--b),var(--a));color:#fff}
+nav{display:flex;position:relative;width:400px;max-width:100%;height:70px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -14px var(--sh)}
+nav a{position:relative;flex:1;display:flex;align-items:center;justify-content:center;color:var(--mute);text-decoration:none;transition:color .4s}
+nav a svg{position:relative;z-index:2;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+nav a:not([aria-current=page]):hover svg{transform:translateY(-3px)}
+nav a .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+nav a[aria-current=page]{color:#fff}
+nav a[aria-current=page] svg{transform:translateY(-30px)}
+nav .ind{position:absolute;top:0;inset-inline-start:0;width:25%;height:100%;pointer-events:none;z-index:0;transition:inset-inline-start .55s cubic-bezier(.34,1.56,.64,1)}
+nav .ind::before{content:"";position:absolute;left:50%;top:0;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--bg)}
+nav .ind::after{content:"";position:absolute;left:50%;top:-26px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--a));box-shadow:inset 2px 3px 0 rgba(255,255,255,.45),inset -4px -5px 10px rgba(0,0,0,.28),0 0 22px -4px var(--sh)}
+nav:has(a:nth-child(2)[aria-current=page]) .ind{inset-inline-start:0}
+nav:has(a:nth-child(3)[aria-current=page]) .ind{inset-inline-start:25%}
+nav:has(a:nth-child(4)[aria-current=page]) .ind{inset-inline-start:50%}
+nav:has(a:nth-child(5)[aria-current=page]) .ind{inset-inline-start:75%}
 .acts{display:flex;gap:8px;position:relative}
 button,.cta{font:inherit;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--b),var(--a));border:0;border-radius:14px;padding:9px 18px;box-shadow:0 8px 22px -10px var(--sh);transition:transform .15s,box-shadow .15s;text-decoration:none;display:inline-block;position:relative;overflow:hidden}
 button:hover,.cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px var(--sh)}
@@ -32,6 +42,8 @@ button:active,.cta:active{transform:translateY(1px)}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .gear{padding:8px 12px;font-size:18px;line-height:1}
+.gear svg{width:22px;height:22px;display:block;fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.gear:hover svg{transform:rotate(90deg)}
 .ccol{color:#1e1236}.flush{margin:0}
 .split{display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:space-between}.split>div{flex:1 1 380px}
 figure{margin:0}
@@ -144,10 +156,15 @@ main>section.on h2::after{content:"";display:block;height:5px;border-radius:4px;
 .sv-join{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin-top:4px;padding:10px 16px;color:#fff;font-size:15px;background-color:#5865f2;background-image:linear-gradient(135deg,var(--b),var(--a));opacity:1;visibility:visible}
 .grp{display:flex;flex-direction:column;gap:8px}
 .grp h4{font-size:14px;font-weight:800}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.seg:has(.sind){display:grid;grid-template-columns:repeat(3,1fr)}
+.seg .sind{position:absolute;top:0;bottom:0;inset-inline-start:0;width:calc((100% - 12px)/3);border-radius:10px;background:linear-gradient(135deg,var(--b),var(--a));box-shadow:0 6px 16px -8px var(--sh);pointer-events:none;z-index:0;transition:inset-inline-start .55s cubic-bezier(.34,1.56,.64,1)}
+.seg:has(button:nth-child(3)[aria-pressed=true]) .sind{inset-inline-start:calc((100% - 12px)/3 + 6px)}
+.seg:has(button:nth-child(4)[aria-pressed=true]) .sind{inset-inline-start:calc(2*((100% - 12px)/3 + 6px))}
+.seg button{position:relative;z-index:1}
 .seg button{padding:6px 10px;font-size:13px;border-radius:10px}
 .seg button[aria-pressed=false]{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.seg button[aria-pressed=true]{outline:2px solid var(--a);outline-offset:2px}
+.seg button[aria-pressed=true]{background:transparent;box-shadow:none;color:#fff}
 .cp{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
 .cp input[type=color]{width:52px;height:34px;padding:2px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.conf,.pts,.spot{display:none}*,*::before,*::after{animation:none!important;transition:none!important}.js .card,.js .pic{opacity:1!important;transform:none!important}}
@@ -174,8 +191,6 @@ button,.cta{border-radius:20px;background:linear-gradient(145deg,rgba(255,255,25
 button:hover,.cta:hover{box-shadow:inset 2px 3px 0 rgba(255,255,255,.55),inset -5px -6px 12px rgba(0,0,0,.28),-12px 18px 26px -8px rgba(0,0,0,.55),0 0 30px -4px var(--sh)}
 button:active,.cta:active{box-shadow:inset 2px 3px 6px rgba(0,0,0,.35),inset -2px -2px 6px rgba(255,255,255,.2),-4px 6px 10px -6px rgba(0,0,0,.45)}
 .ghost{border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.3) 100%),var(--card);border:1px solid rgba(255,255,255,.25);box-shadow:inset 2px 3px 0 rgba(255,255,255,.4),inset -5px -6px 12px rgba(0,0,0,.3),-10px 14px 22px -8px rgba(0,0,0,.5),0 0 20px -8px var(--sh)}
-nav a[aria-current=page]{border-radius:20px;box-shadow:inset 2px 3px 0 rgba(255,255,255,.45),inset -4px -5px 10px rgba(0,0,0,.28),-8px 10px 18px -8px rgba(0,0,0,.5)}
-nav a:hover{box-shadow:inset 1px 2px 0 rgba(255,255,255,.3),-6px 8px 14px -8px rgba(0,0,0,.45);border-radius:20px}
 </style>
 </head>
 <body>
@@ -185,16 +200,17 @@ nav a:hover{box-shadow:inset 1px 2px 0 rgba(255,255,255,.3),-6px 8px 14px -8px r
 <header>
   <div class="brand">NEXUS</div>
   <nav aria-label="Main">
-    <a href="#home" data-i18n="home">Home</a><a href="#tools" data-i18n="tools">Tools</a><a href="#games" data-i18n="games">Games</a><a href="#discord" data-i18n="discord">Discord</a>
+    <span class="ind" aria-hidden="true"></span>
+    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h4v-5h3v5h4V10"/></svg><span class="sr" data-i18n="home">Home</span></a><a href="#tools"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="sr" data-i18n="tools">Tools</span></a><a href="#games"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.4 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.54-.6-6.58-.66-7.25A4 4 0 0 0 17.32 5z"/></svg><span class="sr" data-i18n="games">Games</span></a><a href="#discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg><span class="sr" data-i18n="discord">Discord</span></a>
   </nav>
   <div class="acts">
-    <button class="ghost gear" id="gearBtn" data-a="gear" type="button" aria-expanded="false" aria-controls="sp" aria-label="Settings" title="Settings">⚙️</button>
+    <button class="ghost gear" id="gearBtn" data-a="gear" type="button" aria-expanded="false" aria-controls="sp" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <div class="sp" id="sp">
       <div class="sv-h"><span class="sv-ic">🎮</span><div><b data-i18n="srvT"></b><small data-i18n="srvS"></small></div></div>
       <p data-i18n="srvD"></p>
       <ul class="sv-l"><li data-i18n="srv1"></li><li data-i18n="srv2"></li><li data-i18n="srv3"></li></ul>
       <a class="cta sv-join" href="https://discord.gg/wWbzezb64" target="_blank" rel="noopener noreferrer" data-i18n="srvJoin"></a>
-      <div class="grp"><h4 data-i18n="thT"></h4><div class="seg">
+      <div class="grp"><h4 data-i18n="thT"></h4><div class="seg"><span class="sind" aria-hidden="true"></span>
         <button type="button" data-a="setTheme" data-th="dark" aria-pressed="false" data-i18n="thDark"></button>
         <button type="button" data-a="setTheme" data-th="light" aria-pressed="false" data-i18n="thLight"></button>
         <button type="button" data-a="setTheme" data-th="milk" aria-pressed="false" data-i18n="thMilk"></button></div></div>
